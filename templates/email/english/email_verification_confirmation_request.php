@@ -1,0 +1,115 @@
+<?php
+$subject = htmlentities($context['subject'] ?? 'Alrakeen Tracking System', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$username = htmlentities($context['user']['username'] ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$verification_url = htmlentities($context['verification_url'] ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$support_url = htmlentities($context['support_url'] ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$branding_logo_data_uri = isset($context['branding_logo_data_uri']) && is_string($context['branding_logo_data_uri']) ? $context['branding_logo_data_uri'] : null;
+?>
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light only">
+    <meta name="supported-color-schemes" content="light only">
+    <title><?php echo $subject; ?></title>
+    <style type="text/css">
+        html, body { margin:0 !important; padding:0 !important; height:100% !important; width:100% !important; }
+        * { -ms-text-size-adjust:100%; -webkit-text-size-adjust:100%; }
+        div[style*="margin: 16px 0"] { margin:0 !important; }
+        table, td { mso-table-lspace:0pt; mso-table-rspace:0pt; }
+        table { border-collapse:collapse !important; }
+        img { border:0; outline:none; text-decoration:none; -ms-interpolation-mode:bicubic; }
+        a { text-decoration:none; }
+        .font-base { font-family: -apple-system, Segoe UI, Tahoma, Arial, sans-serif; color:#444444; }
+        .wrapper { width:100%; background-color:#ffffff; }
+        .outer { width:100%; max-width:600px; margin:0 auto; }
+        .header { background:#51396a; color:#ffffff; }
+        .header h1 { margin:0; font-size:20px; line-height:24px; font-weight:600; padding:16px 24px; }
+        .content { padding:24px 24px 8px 24px; }
+        .greeting { font-size:16px; line-height:24px; margin:0 0 12px 0; }
+        .info { font-size:14px; line-height:22px; margin:0 0 16px 0; }
+        .code-box { text-align:left; }
+        .code { color:#51396a; }
+        .cta { display:inline-block; background:#fc8230; color:#ffffff !important; border-radius:6px; padding:12px 20px; font-weight:600; }
+        .footer { padding:8px 24px 32px 24px; font-size:12px; line-height:18px; color:#777777; }
+        .divider { height:1px; background:#eee; margin:24px 0; }
+        .motif { height:4px; background: repeating-linear-gradient(90deg, #fc8230, #fc8230 12px, #e6e0ef 12px, #e6e0ef 24px); }
+        .breakword,
+        a.breakword {
+            overflow-wrap:anywhere;
+            word-break:break-word;
+            word-wrap:break-word;
+            -ms-word-break:break-all;
+        }
+        .truncate-cell { max-width:100%; }
+        .footer-logo { margin:0 0 8px 0; line-height:0; }
+        @media only screen and (max-width:600px) {
+            .content { padding:16px !important; }
+            .header h1 { padding:14px 16px !important; font-size:18px !important; }
+            .code { font-size:24px !important; letter-spacing:3px !important; }
+        }
+        .btn a { color:#ffffff !important; }
+        :root { color-scheme: light; supported-color-schemes: light; }
+    </style>
+    <!--[if mso]>
+    <style type="text/css">
+        .font-base { font-family: Tahoma, Arial, sans-serif !important; }
+        .code { font-family: "Courier New", Courier, monospace !important; }
+    </style>
+    <![endif]-->
+</head>
+<body class="font-base" style="background:#ffffff;">
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">
+    Please Confirm Your Email for Alrakeen Tracking System.
+</div>
+<center class="wrapper" role="article" aria-roledescription="email" lang="en" dir="ltr">
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+        <tr>
+            <td align="center">
+                <table role="presentation" class="outer" cellspacing="0" cellpadding="0" border="0" width="100%">
+                    <tr>
+                        <td class="header">
+                            <h1 class="font-base" style="color:#ffffff;">Alrakeen Tracking System</h1>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="motif" aria-hidden="true"></td>
+                    </tr>
+                    <tr>
+                        <td class="content font-base">
+                            <p class="greeting">Hi <?php echo $username; ?>,</p>
+                            <p class="info">We've received a request to confirm this email address for your <strong style="color:#51396a;">Alrakeen Tracking System</strong> account.</p>
+                            <p class="info">To complete this process and ensure your account is up to date, please click the link below to confirm your email address:</p>
+                            <div class="code-box">
+                                <span class="code truncate-cell"><a href="<?php echo $verification_url; ?>" class="breakword"><?php echo $verification_url; ?></a></span>
+                            </div>
+                            <p class="info" style="margin-top:16px;">This step helps us keep your account secure and ensures you receive important updates from us.</p>
+                            <p class="info">Happy exploring <strong style="color:#51396a;">Alrakeen Tracking System</strong>!</p>
+                            <p class="info">If you have any questions, don't hesitate to reach out to our support team at <a href="mailto:support@alrakeen.sa">support@alrakeen.sa</a> or visit our help center.</p>
+                            <div class="divider"></div>
+                            <p class="info" style="margin:0;"><strong style="color:#51396a;">Important:</strong> If you did not request this email confirmation, please ignore this email. Your email address will not be affected.</p>
+                            <p class="info" style="margin-top:16px;">Best regards,<br />The <strong style="color:#51396a;">Alrakeen Tracking System</strong> Team.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="footer font-base" align="left">
+                            <?php if (!empty($branding_logo_data_uri)): ?>
+                                <div class="footer-logo">
+                                    <img src="<?php echo $branding_logo_data_uri; ?>" alt="Alrakeen Tracking System" width="120" style="display:block; width:120px; height:auto; max-width:100%;" />
+                                </div>
+                            <?php endif; ?>
+                            <p style="margin:24px 0 0 0; color:#999999;">© <?php echo date('Y'); ?> Alrakeen. All rights reserved.</p>
+                            <p style="margin:8px 0 0 0;">
+                                <a href="<?php echo $support_url; ?>" style="color:#fc8230;">Need help?</a>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</center>
+</body>
+</html>
